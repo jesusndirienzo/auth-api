@@ -11,6 +11,7 @@ import { startServer } from '../app'
 import prisma from '../lib/prisma'
 import axios, { AxiosInstance, AxiosResponse } from 'axios'
 import { buildUserInput } from '../../test/utils/generate'
+import Logger from '../lib/logger'
 
 let baseURL: string, server: Server, api: AxiosInstance
 
@@ -19,7 +20,7 @@ beforeAll(() => {
   const serverAddress = server.address() as any
   const PORT: string = serverAddress.port ?? '8080'
   baseURL = `http://localhost:${PORT}/`
-  console.log(`Server started with baseURL: ${baseURL}`)
+  Logger.info(`Server started with baseURL: ${baseURL}`)
 })
 
 afterAll(() => {
