@@ -1,0 +1,99 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ErrorHandler should identify duplicate errors from prisma 1`] = `
+[MockFunction] {
+  "calls": [
+    [
+      {
+        "error": "username already exists",
+      },
+    ],
+  ],
+  "results": [
+    {
+      "type": "return",
+      "value": EventEmitter {
+        "_getBuffer": [Function],
+        "_getChunks": [Function],
+        "_getData": [Function],
+        "_getHeaders": [Function],
+        "_getJSONData": [Function],
+        "_getLocals": [Function],
+        "_getRedirectUrl": [Function],
+        "_getRenderData": [Function],
+        "_getRenderView": [Function],
+        "_getStatusCode": [Function],
+        "_getStatusMessage": [Function],
+        "_headers": {
+          "content-type": "application/json",
+        },
+        "_isDataLengthValid": [Function],
+        "_isEndCalled": [Function],
+        "_isJSON": [Function],
+        "_isUTF8": [Function],
+        "append": [Function],
+        "attachment": [Function],
+        "clearCookie": [Function],
+        "contentType": [Function],
+        "cookie": [Function],
+        "cookies": {},
+        "destroy": [Function],
+        "destroySoon": [Function],
+        "end": [Function],
+        "finished": true,
+        "format": [Function],
+        "get": [Function],
+        "getEncoding": [Function],
+        "getHeader": [Function],
+        "getHeaderNames": [Function],
+        "getHeaders": [Function],
+        "hasHeader": [Function],
+        "header": [Function],
+        "headersSent": true,
+        "json": [MockFunction] {
+          "calls": [
+            [
+              {
+                "error": "username already exists",
+              },
+            ],
+          ],
+          "results": [Circular],
+        },
+        "jsonp": [Function],
+        "locals": {},
+        "location": [Function],
+        "redirect": [Function],
+        "removeHeader": [Function],
+        "render": [Function],
+        "send": [Function],
+        "sendStatus": [Function],
+        "set": [Function],
+        "setEncoding": [Function],
+        "setHeader": [Function],
+        "status": [MockFunction] {
+          "calls": [
+            [
+              400,
+            ],
+          ],
+          "results": [
+            {
+              "type": "return",
+              "value": [Circular],
+            },
+          ],
+        },
+        "statusCode": 400,
+        "statusMessage": "OK",
+        "type": [Function],
+        "vary": [Function],
+        "writableEnded": true,
+        "writableFinished": true,
+        "write": [Function],
+        "writeHead": [Function],
+      },
+    },
+  ],
+}
+`;

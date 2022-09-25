@@ -1,0 +1,260 @@
+{
+  "info": {
+    "_postman_id": "afe8f5ee-5b1f-4ede-a115-fbc4f2f4e26a",
+    "name": "GigRadar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3824"
+  },
+  "item": [
+    {
+      "name": "CREATE User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\":\"arol\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/users",
+          "host": ["{{url}}"],
+          "path": ["users"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET User",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/users/1",
+          "host": ["{{url}}"],
+          "path": ["users", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT User",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\":\"aroldus\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/users/1",
+          "host": ["{{url}}"],
+          "path": ["users", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE Band",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\":\"The Semicolons\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands",
+          "host": ["{{url}}"],
+          "path": ["bands"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Bands",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/bands",
+          "host": ["{{url}}"],
+          "path": ["bands"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Band",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/bands/1",
+          "host": ["{{url}}"],
+          "path": ["bands", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Band",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"The Square Brackets\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1",
+          "host": ["{{url}}"],
+          "path": ["bands", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Gig",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"venue\": \"El Forum\",\n    \"date\": \"2022-11-29T20:00:00.000Z\" \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1/gigs",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "gigs"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET gig",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/bands/1/gigs/1",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "gigs", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Follow Band",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\":1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1/follow",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "follow"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unfollow Band",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\":1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1/unfollow",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "unfollow"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Attend Gig",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\":1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1/gigs/1/attend",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "gigs", "1", "attend"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unfollow Band Copy",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userId\":1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/bands/1/gigs/1/unattend",
+          "host": ["{{url}}"],
+          "path": ["bands", "1", "gigs", "1", "unattend"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
