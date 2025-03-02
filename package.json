@@ -1,6 +1,6 @@
 {
   "name": "auth-api",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "",
   "main": "dist/main.js",
   "source": "src/index.js",
@@ -57,7 +57,9 @@
     ],
     "rules": {
       "@typescript-eslint/no-misused-promises": 0,
-      "@typescript-eslint/strict-boolean-expressions": 0
+      "@typescript-eslint/strict-boolean-expressions": 0,
+      "comma-dangle": 0,
+      "@typescript-eslint/space-before-function-paren": 0
     }
   }
 }

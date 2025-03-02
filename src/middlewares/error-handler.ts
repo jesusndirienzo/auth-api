@@ -4,21 +4,20 @@ import Logger from '../lib/logger'
 
 function errorHandler(
   error: Error,
-  _: Request,
+  _request: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void {
   if (error.constructor === PrismaClientKnownRequestError) {
     const prismaError = error as PrismaClientKnownRequestError
     res.status(400).json(prismaCustomError(prismaError))
-    return next()
+    return
   } else if (error.message) {
     res.status(400).json({ error: error.message })
-    return next()
+    return
   }
   Logger.error(error)
-  res.status(500)
-  return next()
+  res.status(500).send()
 }
 
 function prismaCustomError(
