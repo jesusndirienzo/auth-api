@@ -5,11 +5,11 @@ import {
   buildReq,
   buildRes,
 } from '../../../test/utils/generate'
-import User from '../../models/User'
+import * as UsersRepository from '../../data/users.repository'
 
 import UsersController from '../users.controller'
 
-jest.mock('../../models/User')
+jest.mock('../../data/users.repository')
 
 beforeEach(() => {
   jest.resetAllMocks()
@@ -17,7 +17,7 @@ beforeEach(() => {
 
 test('createUser should call User.create', async () => {
   const user = buildUserInput()
-  const createMock = jest.spyOn(User, 'create')
+  const createMock = jest.spyOn(UsersRepository, 'create')
   const userDB = buildUserAPI({ id: 1, username: user.username })
   createMock.mockResolvedValueOnce(userDB)
 
@@ -30,12 +30,14 @@ test('createUser should call User.create', async () => {
   expect(createMock).toHaveBeenCalledWith(user.username)
   expect(createMock).toHaveBeenCalledTimes(1)
 
-  expect(json).toHaveBeenCalledWith(userDB)
+  expect(json).toHaveBeenCalledWith(
+    expect.objectContaining({ id: 1, username: user.username })
+  )
   expect(json).toHaveBeenCalledTimes(1)
 })
 
 test('createUser should fail if no username is provided', async () => {
-  const createMock = jest.spyOn(User, 'create')
+  const createMock = jest.spyOn(UsersRepository, 'create')
 
   const req = buildReq({})
   const res = buildRes()

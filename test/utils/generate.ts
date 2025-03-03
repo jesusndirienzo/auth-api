@@ -7,6 +7,7 @@ import {
   MockRequest,
   MockResponse,
 } from 'node-mocks-http'
+import { User } from '@prisma/client'
 
 const getUsername = faker.internet.userName
 
@@ -23,10 +24,11 @@ interface UserAPI {
   id: number
   username: string
 }
-function buildUserAPI(data?: Partial<UserAPI>): UserAPI {
+function buildUserAPI(data?: Partial<UserAPI>): User {
   return {
     id: data?.id ?? 1,
     username: data?.username ?? getUsername(),
+    createdAt: new Date(),
   }
 }
 
