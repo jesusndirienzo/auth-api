@@ -126,3 +126,4 @@ These tests talk to the database directly, so any data created or modified by th
     - Incorrect password format or missing on signup.
     - Not using the correct password at login.
     - Be creative and think about other edge cases.
+# auth-api
